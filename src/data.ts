@@ -80,55 +80,55 @@ export const transitMap: TransitMap = {
   aiKey: 'Claude or AI step',
   lines: [
     {
-      name: 'Daily staffing',
-      schedule: 'before shift start',
+      name: 'Daily staffing and productivity report',
+      schedule: 'Daily, before the start of the shift',
       color: 'blue',
       stations: [
         { label: 'BI dashboards' },
         { label: 'Scheduled task' },
         { label: 'Staffing and productivity figures compiled' },
-        { label: 'Report ready for the team', kind: 'end' },
+        { label: 'Report ready for the Delivery Manager', kind: 'end' },
       ],
     },
     {
-      name: 'Drop watch',
-      schedule: 'all day',
+      name: 'Drop monitoring',
+      schedule: 'All day',
       color: 'red',
       stations: [
-        { label: 'Ticket queue' },
+        { label: 'Ticket queue, Claude connector' },
         { label: 'Monitor checks for dropped tickets' },
         { label: 'Drop report built' },
-        { label: 'Lead reviews and acts', kind: 'end' },
+        { label: 'Lead reviews and finalizes the report', kind: 'end' },
       ],
     },
     {
-      name: 'Aging tickets',
-      schedule: 'scheduled',
+      name: 'Aging tickets report',
+      schedule: 'Daily',
       color: 'amber',
       stations: [
-        { label: 'Ticket system' },
+        { label: 'Ticket system, Claude connector' },
         { label: 'Aging report pulled' },
         { label: 'Formatted summary' },
         { label: 'Posted to Teams channel', kind: 'end' },
       ],
     },
     {
-      name: 'Escalation RCA',
+      name: 'Escalation monitoring, RCA and CAP Report',
       schedule: 'on new escalations',
       color: 'ai',
       stations: [
         { label: 'Vendor escalations' },
         { label: 'Claude reads ticket history', kind: 'ai' },
-        { label: 'Drafts RCA and corrective plan', kind: 'ai' },
-        { label: 'Human review and sign-off', kind: 'end' },
+        { label: 'Drafts RCA and CAP', kind: 'ai' },
+        { label: 'Lead reviews and approves', kind: 'end' },
       ],
     },
     {
-      name: 'Parts tracking',
-      schedule: 'daily',
+      name: 'Parts inventory and return tracking',
+      schedule: 'Daily',
       color: 'green',
       stations: [
-        { label: 'Parts records' },
+        { label: 'Parts records, Excel and Sharepoint Online' },
         { label: 'Tracker flags status by due date' },
         { label: 'Inventory and loan reports' },
         { label: 'Parts returned on time', kind: 'end' },
@@ -140,7 +140,7 @@ export const transitMap: TransitMap = {
 export const workSection: SectionText = {
   heading: 'Work automations',
   intro:
-    'Built on my own initiative at a field-service IT company. Described without company names, data or screenshots.',
+    'Built on my own initiative at a field-service IT company.',
 }
 
 export const workCardLabels = {
@@ -153,7 +153,7 @@ export const workAutomations: WorkAutomation[] = [
     title: 'Scheduled staffing and productivity reports',
     color: 'blue',
     problem:
-      'Every morning someone compiled staffing, leave and productivity numbers by hand from BI dashboards.',
+      'Every morning Leads compiles staffing report and accounts available technicians per skill, leave and productivity numbers by hand from BI dashboards and ticketing system.',
     built:
       'Scheduled tasks that gather the figures and produce the daily report before the shift starts.',
     result:
@@ -161,15 +161,15 @@ export const workAutomations: WorkAutomation[] = [
     tags: ['Power Automate', 'Claude', 'Power BI', 'Outlook'],
   },
   {
-    title: 'AI-drafted root cause analysis',
+    title: 'AI-drafted RCA and CAP',
     color: 'ai',
     problem:
       'Each escalation needed its full ticket history read and a root cause analysis and corrective action plan written.',
     built:
-      'A workflow that detects new escalations, has Claude review the history, and drafts the RCA and plan for me to check.',
+      'A workflow that detects new escalations, has Claude review the history, and drafts the RCA and CAP for the Leads to check.',
     result:
       'Result: I edit and approve a draft instead of starting from a blank page.',
-    tags: ['Claude', 'AI agent workflow', 'Human in the loop'],
+    tags: ['Claude', 'AI agent workflow', 'Lead approval'],
   },
   {
     title: 'Dropped-ticket monitoring',
@@ -180,7 +180,7 @@ export const workAutomations: WorkAutomation[] = [
       'Power Automate flows that watch the queue through the day, run an overnight sweep, and build a drop report.',
     result:
       'Result: drops surface the same day, while they can still be fixed.',
-    tags: ['Power Automate', 'Scheduled flows', 'Reporting'],
+    tags: ['Power Automate', 'Claude', 'Scheduled flows', 'Reporting'],
   },
   {
     title: 'Aging tickets to Teams',
@@ -193,24 +193,24 @@ export const workAutomations: WorkAutomation[] = [
     tags: ['Claude', 'Scheduled tasks', 'Microsoft Teams'],
   },
   {
-    title: 'Parts inventory and loan tracking',
+    title: 'Parts inventory and return tracking',
     color: 'green',
     problem:
       'Parts shipments and returns were checked manually, one ticket at a time.',
     built:
-      'A self-maintaining tracker that flags delivery status from expected dates, plus inventory and loan reports.',
+      'A self-maintaining tracker that flags delivery status from expected dates, creates and sends an email to concerned technicians, posts summary reports to a Teams channel, plus inventory and loan reports.',
     result: 'Result: daily manual checks replaced by a colour-coded view.',
-    tags: ['Power Automate', 'Excel', 'Power Query'],
+    tags: ['Power Automate', 'Claude', 'Excel', 'Sharepoint Online'],
   },
   {
     title: 'Dispatch browser toolkit',
     color: 'ink',
     problem:
-      'Dispatchers copied ticket details by hand and guessed which technician was closest.',
+      'Dispatchers copied ticket details by hand which is really time-consuming.',
     built:
       'A Chrome/Edge extension that extracts ticket data, tracks open tickets and finds the nearest technician through a geocoding API.',
     result: 'Result: lookups that took minutes now take a click.',
-    tags: ['Claude Code', 'JavaScript', 'Manifest V3', 'REST API'],
+    tags: ['Claude', 'JavaScript', 'Manifest V3', 'REST API'],
   },
 ]
 
