@@ -8,7 +8,7 @@ function App() {
 
       <h2>Skills</h2>
       <ul>
-        <li>Claude and Claude Code</li>
+        <li>Claude, Claude Code and ChatGPT</li>
         <li>Power Automate</li>
         <li>GitHub pull requests</li>
       </ul>
