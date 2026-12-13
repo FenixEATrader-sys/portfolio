@@ -13,7 +13,7 @@ function WorkAutomations({
   automations,
 }: WorkAutomationsProps) {
   return (
-    <section className="band" aria-labelledby="work-heading">
+    <section className="band alt" aria-labelledby="work-heading">
       <div className="wrap">
         <h2 id="work-heading">{section.heading}</h2>
         <p>{section.intro}</p>
@@ -25,9 +25,9 @@ function WorkAutomations({
               color={automation.color}
               tags={automation.tags}
             >
-              <p className="lab">{labels.problem}</p>
+              <div className="lab">{labels.problem}</div>
               <p>{automation.problem}</p>
-              <p className="lab">{labels.built}</p>
+              <div className="lab">{labels.built}</div>
               <p>{automation.built}</p>
               <p className="res">{automation.result}</p>
             </Card>
